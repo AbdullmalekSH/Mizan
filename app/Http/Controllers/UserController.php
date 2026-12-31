@@ -15,17 +15,12 @@ class UserController extends Controller
      */
     public function userRegistration(UserRegistrationRequest $request)
     {
-        $user = User::where("email", $request->email)->first();
-        if (!$user) {
-            $user = User::create([
-                "name"      => $request->name,
-                "email"     => $request->email,
-                "password"  => Hash::make($request->password),
-            ]);
-            return new UserLoginResource($user);
-        } else {
-            return "error";
-        }
+        $user = User::create([
+            "name" => $request->name,
+            "email" => $request->email,
+            "password" => Hash::make($request->password),
+        ]);
+        return new UserLoginResource($user);
     }
 
     /**

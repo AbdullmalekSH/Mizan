@@ -22,10 +22,25 @@ class UserRegistrationRequest extends FormRequest
      */
     public function rules(): array
     {
+        return
+            [
+                "name" => "required|string|min:3",
+                "email" => "required|email|unique:users,email",
+                "password" => "required|string|min:8"
+            ];
+    }
+
+
+    public function messages(): array
+    {
         return [
-            "name" => "required|string",
-            "email"=> "required|email",
-            "password"=> "required|string",
+            "name.required" => "الاسم مطلوب",
+            "email.required" => "الإيميل مطلوب",
+            "email.email" => "يرجى إدخال إيميل صحيح",
+            "email.unique" => "الإيميل مسجل مسبقاً",
+            "password.required" => "كلمة السر مطلوبة",
+            "password.min" => "كلمة السر يجب ألا تقل عن 8 أحرف",
+            "name.min" => "الأسم يجب ألا يقل عن 3 أحرف",
         ];
     }
 }
